@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio 410 | Centro de Beleza — Adrianópolis, Manaus</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #050505;
+      --bg-surface: #0C0C0C;
+      --bg-elevated: #141414;
+      --gold-bright: #FFD166;
+      --gold-main: #F5B82E;
+      --amber-glow: #D97706;
+      --text-ivory: #FAF7F0;
+      --text-muted: #A8A29E;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-ivory);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    .font-display {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold-main) 55%, var(--amber-glow) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold-main) 60%, var(--amber-glow) 100%);
+      color: #050505;
+      box-shadow: 0 0 24px rgba(245, 184, 46, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .gold-btn:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 0 32px rgba(255, 209, 102, 0.42);
+      transform: translateY(-1px);
+    }
+
+    .card-dark {
+      background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+      border: 1px solid rgba(245, 184, 46, 0.22);
+    }
+
+    .card-dark:hover {
+      border-color: rgba(245, 184, 46, 0.45);
+    }
+
+    .logo-ring {
+      box-shadow: 0 0 28px rgba(245, 184, 46, 0.35), inset 0 0 14px rgba(255, 209, 102, 0.2);
+    }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-[#F5B82E] selection:text-[#050505]">
+
+  <!-- VISTA PRINCIPAL DO SITE -->
+  <div id="mainSiteView">
+    <!-- Cabeçalho -->
+    <header class="sticky top-0 z-40 border-b border-[#F5B82E]/20 bg-[#050505]/95 backdrop-blur-md">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+        <a href="#topo" class="flex items-center gap-3.5">
+          <div id="headerLogoBox" class="logo-ring flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-[#F5B82E] bg-[#0C0C0C] p-1">
+            <img id="headerLogoImg" src="" alt="Logótipo Studio 410" class="hidden h-full w-full rounded-full object-cover" />
+            <div id="headerLogoFallback" class="flex flex-col items-center justify-center text-center leading-tight">
+              <span class="font-display text-base font-bold tracking-wider text-[#FFD166]">410</span>
+              <span class="mt-0.5 text-[7px] font-extrabold uppercase tracking-[0.16em] text-[#F5B82E]">STUDIO</span>
+            </div>
+          </div>
+          <div>
+            <p id="headerBrandName" class="font-display text-xl font-bold tracking-wide text-[#FFD166] sm:text-2xl">Studio 410</p>
+            <p id="headerBrandSubtitle" class="text-[11px] font-medium uppercase tracking-widest text-[#D6D3D1]">Centro de Beleza • Manaus</p>
+          </div>
+        </a>
+
+        <nav class="hidden items-center gap-7 text-sm font-medium text-[#FAF7F0]/90 md:flex">
+          <a href="#servicos" class="hover:text-[#FFD166] transition">Serviços</a>
+          <a href="#agendar" class="hover:text-[#FFD166] transition">Agendar</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <a id="headerWhatsappBtn" href="https://wa.me/5592992554667" target="_blank" rel="noopener noreferrer" title="Falar no WhatsApp" class="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-950/35 px-3.5 py-2 text-xs font-bold text-emerald-300 hover:border-emerald-400 hover:bg-emerald-900/45 transition">
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>WhatsApp</span>
+          </a>
+          <button id="openClientBookingsBtn" type="button" class="gold-btn rounded-xl px-4 py-2 text-xs font-extrabold uppercase tracking-wider sm:text-sm">
+            Meus Agendamentos
+          </button>
+          <button id="mobileMenuBtn" type="button" aria-label="Abrir menu" class="flex h-10 w-10 items-center justify-center rounded-xl border border-[#F5B82E]/30 bg-[#121212] text-[#FFD166] md:hidden">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+          <button id="openAdminBtn" type="button" title="Área Restrita do Responsável" class="flex h-10 w-10 items-center justify-center rounded-xl border border-[#F5B82E]/25 bg-[#121212]/80 text-[#FFD166]/80 hover:border-[#FFD166] hover:text-[#FFD166] transition">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Mobile -->
+      <div id="mobileMenuDrawer" class="hidden border-t border-[#F5B82E]/15 bg-[#080808] px-4 py-3 md:hidden">
+        <div class="flex flex-col gap-2.5 text-sm font-semibold text-[#FAF7F0]">
+          <a href="#servicos" class="mobile-nav-link rounded-lg px-2 py-1.5 hover:bg-[#141414] hover:text-[#FFD166]">Serviços</a>
+          <a id="mobileWhatsappBtn" href="https://wa.me/5592992554667" target="_blank" rel="noopener noreferrer" class="mobile-nav-link rounded-lg border border-emerald-500/35 bg-emerald-950/30 px-3 py-2 text-center text-xs font-bold uppercase text-emerald-300">
+            Falar no WhatsApp
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="topo" class="relative overflow-hidden border-b border-[#F5B82E]/15 py-14 sm:py-20">
+      <div id="heroBgLayer" class="pointer-events-none absolute inset-0 hidden bg-cover bg-center bg-no-repeat"></div>
+      <div id="heroBgOverlay" class="pointer-events-none absolute inset-0 hidden bg-gradient-to-b from-[#050505]/80 via-[#050505]/70 to-[#050505]/95"></div>
+      <div class="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-[#F5B82E]/10 blur-3xl"></div>
+      <div class="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
+        <div class="space-y-6 lg:col-span-7">
+          <div class="inline-flex items-center gap-2 rounded-full border border-[#F5B82E]/35 bg-[#121212] px-3.5 py-1.5 text-xs font-semibold text-[#FFD166]">
+            <span id="heroBadgeText">Atendimento até às 17:00 • Adrianópolis, Manaus - AM</span>
+          </div>
+
+          <h1 class="font-display text-4xl font-bold leading-tight text-[#FAF7F0] sm:text-6xl">
+            <span id="heroTitlePrefixText">Realce o seu brilho no</span> <span id="heroTitleBrandText" class="gold-gradient-text">Studio 410</span>
+          </h1>
+
+          <p id="heroSubtitleText" class="max-w-xl text-base leading-relaxed text-[#A8A29E] sm:text-lg">
+            Cuidado capilar, alisamentos, cortes, coloração, sobrancelhas e maquiagem com hora marcada e lembrete de 1 hora antes no WhatsApp.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a id="heroPrimaryCtaLink" href="#agendar" class="gold-btn rounded-xl px-6 py-3.5 text-sm font-extrabold uppercase tracking-wider">
+              Marcar Atendimento
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 pt-2 text-xs text-[#A8A29E] sm:grid-cols-3">
+            <div class="rounded-xl border border-[#F5B82E]/15 bg-[#0C0C0C] p-3">
+              <p class="font-bold text-[#FFD166]">Endereço</p>
+              <p id="heroAddress">Av. Mário Ypiranga, 410 — Adrianópolis</p>
+            </div>
+            <div class="rounded-xl border border-[#F5B82E]/15 bg-[#0C0C0C] p-3">
+              <p class="font-bold text-[#FFD166]">Expediente</p>
+              <p id="heroHoursText">09:00 às 17:00</p>
+            </div>
+            <div class="rounded-xl border border-[#F5B82E]/15 bg-[#0C0C0C] p-3">
+              <p class="font-bold text-[#FFD166]">Redes Sociais</p>
+              <p id="heroSocialSummary">@salaostudio410</p>
+            </div>
+          </div>
+
+          <div id="heroSocialLinks" class="flex flex-wrap items-center gap-2 pt-1"></div>
+        </div>
+
+        <div class="flex justify-center lg:col-span-5">
+          <div class="logo-ring flex h-64 w-64 flex-col items-center justify-center overflow-hidden rounded-full border-4 border-[#F5B82E] bg-[#0B0B0B] p-4 text-center sm:h-72 sm:w-72">
+            <img id="heroLogoImg" src="" alt="Emblema Studio 410" class="hidden h-full w-full rounded-full object-cover" />
+            <div id="heroLogoFallback" class="flex flex-col items-center justify-center">
+              <span class="text-xs font-bold uppercase tracking-[0.25em] text-[#F5B82E]">Centro de Beleza</span>
+              <span class="font-display my-1 text-6xl font-bold gold-gradient-text">410</span>
+              <span class="font-display text-2xl font-semibold tracking-wider text-[#FAF7F0]">Studio 410</span>
+              <span class="mt-2 rounded-full border border-[#F5B82E]/30 px-3 py-0.5 text-[10px] uppercase tracking-widest text-[#FFD166]">Manaus • AM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos" class="border-b border-[#F5B82E]/15 py-14 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-[#F5B82E]">Catálogo</p>
+            <h2 class="font-display text-3xl font-bold text-[#FAF7F0] sm:text-4xl">Serviços Disponíveis</h2>
+          </div>
+        </div>
+        <div id="servicesGrid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
+      </div>
+    </section>
+
+    <!-- Agendamento -->
+    <section id="agendar" class="border-b border-[#F5B82E]/15 py-14 sm:py-16">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6">
+        <div class="mb-8 text-center">
+          <p class="text-xs font-bold uppercase tracking-widest text-[#F5B82E]">Reserva Online</p>
+          <h2 class="font-display text-3xl font-bold text-[#FAF7F0] sm:text-4xl">Agende o Seu Horário</h2>
+          <p class="mt-2 text-sm text-[#A8A29E]">O sistema calcula automaticamente o horário do lembrete de <strong class="text-[#FFD166]">1 hora antes</strong>.</p>
+        </div>
+
+        <form id="bookingForm" class="card-dark space-y-6 rounded-2xl p-5 sm:p-8">
+          <div>
+            <label class="mb-2 block text-xs font-bold uppercase tracking-wider text-[#FFD166]">1. Escolha os serviços</label>
+            <div id="bookingServicesList" class="grid gap-2.5 sm:grid-cols-2"></div>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-3">
+            <div>
+              <label for="bookingStaff" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#FFD166]">2. Profissional</label>
+              <select id="bookingStaff" class="w-full rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3.5 py-2.5 text-sm text-[#FAF7F0] focus:border-[#FFD166] focus:outline-none"></select>
+            </div>
+            <div>
+              <label for="bookingDate" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#FFD166]">3. Data</label>
+              <input id="bookingDate" type="date" required class="w-full rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3.5 py-2.5 text-sm text-[#FAF7F0] focus:border-[#FFD166] focus:outline-none" />
+            </div>
+            <div>
+              <label for="bookingTime" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#FFD166]">4. Horário</label>
+              <select id="bookingTime" required class="w-full rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3.5 py-2.5 text-sm text-[#FAF7F0] focus:border-[#FFD166] focus:outline-none">
+                <option value="09:00">09:00</option>
+                <option value="10:00">10:00</option>
+                <option value="11:00">11:00</option>
+                <option value="13:00">13:00</option>
+                <option value="14:00">14:00</option>
+                <option value="15:00">15:00</option>
+                <option value="16:00">16:00</option>
+                <option value="16:30">16:30</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="clientName" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#FFD166]">Seu Nome</label>
+              <input id="clientName" type="text" required placeholder="Ex.: Ana Paula" class="w-full rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3.5 py-2.5 text-sm text-[#FAF7F0] placeholder-[#A8A29E]/50 focus:border-[#FFD166] focus:outline-none" />
+            </div>
+            <div>
+              <label for="clientPhone" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#FFD166]">WhatsApp (com DDD)</label>
+              <input id="clientPhone" type="tel" required placeholder="Ex.: (92) 99999-0000" class="w-full rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3.5 py-2.5 text-sm text-[#FAF7F0] placeholder-[#A8A29E]/50 focus:border-[#FFD166] focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="flex flex-col justify-between gap-4 rounded-xl border border-[#F5B82E]/20 bg-[#090909] p-4 sm:flex-row sm:items-center">
+            <div class="space-y-1 text-sm">
+              <p class="text-[#A8A29E]">Aviso automático calculado (1h antes): <strong id="previewReminderTime" class="text-[#FFD166]">08:00</strong></p>
+              <p class="text-[#A8A29E]">Total estimado: <strong id="bookingTotal" class="text-lg text-[#FFD166]">R$ 0,00</strong></p>
+            </div>
+            <button type="submit" class="gold-btn rounded-xl px-6 py-3 text-sm font-extrabold uppercase tracking-wider">
+              Confirmar Agendamento
+            </button>
+          </div>
+        </form>
+
+        <!-- Confirmação do último agendamento -->
+        <div id="confirmationCard" class="card-dark mt-6 hidden space-y-4 rounded-2xl border-[#FFD166]/50 p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-2xl font-bold text-[#FFD166]">Agendamento Registrado</h3>
+            <span id="confReminderBadge" class="rounded-full border border-[#F5B82E]/40 bg-[#1A1406] px-3 py-1 text-xs font-bold text-[#FFD166]"></span>
+          </div>
+          <p id="confDetails" class="text-sm leading-relaxed text-[#FAF7F0]/90"></p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a id="confClientWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="gold-btn rounded-xl px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider">
+              Enviar Lembrete 1h Antes (WhatsApp Cliente)
+            </a>
+            <button id="confIcsBtn" type="button" class="rounded-xl border border-[#F5B82E]/35 bg-[#121212] px-4 py-2.5 text-xs font-semibold text-[#FFD166] hover:border-[#FFD166] transition">
+              Adicionar à Agenda (.ics)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="border-t border-[#F5B82E]/20 bg-[#070707] py-8 text-center text-xs text-[#A8A29E]">
+      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
+        <p id="footerTextEl">Studio 410 • Av. Mário Ypiranga, 410, Adrianópolis, Manaus - AM</p>
+        <div id="footerSocialLinks" class="flex flex-wrap items-center justify-center gap-4"></div>
+        <button id="footerAdminBtn" type="button" class="text-[#FFD166] underline-offset-4 hover:underline">
+          Área do Responsável
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- TELA DE FOTOS DO SERVIÇO NA MESMA PÁGINA -->
+  <div id="servicePhotosPageView" class="hidden min-h-screen bg-[#050505]">
+    <header class="sticky top-0 z-40 border-b border-[#F5B82E]/20 bg-[#050505]/95 backdrop-blur-md">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+        <button id="backFromPhotosBtn" type="button" class="rounded-xl border border-[#F5B82E]/35 bg-[#121212] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#FFD166] hover:border-[#FFD166] transition">
+          ← Voltar aos Serviços
+        </button>
+        <p class="font-display text-xl font-bold text-[#FFD166]">Studio 410</p>
+        <button id="bookThisServiceFromPageBtn" type="button" class="gold-btn rounded-xl px-4 py-2 text-xs font-extrabold uppercase tracking-wider">
+          Agendar Este Serviço
+        </button>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 py-10 sm:px-6 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-[#F5B82E]/15 pb-5">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-[#F5B82E]">Fotos do Serviço</p>
+          <h1 id="pageServiceTitle" class="font-display mt-1 text-3xl font-bold text-[#FAF7F0] sm:text-5xl"></h1>
+        </div>
+        <p id="pageServicePrice" class="text-2xl font-extrabold text-[#FFD166]"></p>
+      </div>
+
+      <div id="pageMainPhotoContainer" class="card-dark overflow-hidden rounded-2xl p-3 sm:p-5">
+        <img id="pageMainPhoto" src="" alt="" class="mx-auto max-h-[32rem] w-full rounded-xl object-contain bg-[#080808]" />
+      </div>
+
+      <div id="pageServiceThumbs" class="grid grid-cols-3 gap-3 sm:grid-cols-5 md:grid-cols-6"></div>
+    </main>
+  </div>
+
+  <!-- Modal: Meus Agendamentos do Cliente -->
+  <div id="clientBookingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="card-dark w-full max-w-lg rounded-2xl p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between border-b border-[#F5B82E]/15 pb-4">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-[#F5B82E]">Consulta do Cliente</p>
+          <h3 class="font-display text-2xl font-bold text-[#FFD166]">Meus Agendamentos</h3>
+          <p class="text-xs text-[#A8A29E]">Digite seu número de celular (com DDD) para ver atendimentos agendados e realizados.</p>
+        </div>
+        <button id="closeClientBookingsModal" type="button" class="rounded-lg p-1.5 text-[#A8A29E] hover:bg-[#1A1A1A] hover:text-[#FAF7F0]">✕</button>
+      </div>
+
+      <form id="clientLookupForm" class="flex flex-col gap-2.5 sm:flex-row">
+        <input
+          id="clientLookupPhone"
+          type="tel"
+          required
+          placeholder="Ex.: (92) 99999-0000"
+          class="flex-1 rounded-xl border border-[#F5B82E]/30 bg-[#090909] px-3.5 py-2.5 text-sm text-[#FAF7F0] placeholder-[#A8A29E]/50 focus:border-[#FFD166] focus:outline-none"
+        />
+        <button type="submit" class="gold-btn rounded-xl px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider">
+          Buscar
+        </button>
+      </form>
+
+      <div id="clientLookupResults" class="space-y-3 text-xs">
+        <p class="text-[#A8A29E]">Informe seu celular acima para consultar seu histórico.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Login do Responsável -->
+  <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="card-dark w-full max-w-md rounded-2xl p-6 shadow-2xl">
+      <div class="mb-5 flex items-start justify-between border-b border-[#F5B82E]/15 pb-4">
+        <div>
+          <h3 class="font-display text-2xl font-bold text-[#FFD166]">Área Restrita do Responsável</h3>
+          <p class="text-xs text-[#A8A29E]">Relatórios, Personalização Total, Equipe e Serviços</p>
+        </div>
+        <button id="closeLoginModal" type="button" class="rounded-lg p-1.5 text-[#A8A29E] hover:bg-[#1A1A1A] hover:text-[#FAF7F0]">✕</button>
+      </div>
+
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label for="adminPasswordInput" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#FAF7F0]">Senha de Acesso</label>
+          <div class="relative flex items-center">
+            <input
+              id="adminPasswordInput"
+              type="password"
+              required
+              autocomplete="current-password"
+              placeholder="Digite sua senha"
+              class="w-full rounded-xl border border-[#F5B82E]/30 bg-[#090909] py-2.5 pl-3.5 pr-11 text-sm text-[#FAF7F0] focus:border-[#FFD166] focus:outline-none"
+            />
+            <button
+              id="togglePasswordVisibility"
+              type="button"
+              aria-label="Mostrar ou ocultar senha"
+              class="absolute right-2.5 rounded-lg p-1.5 text-[#A8A29E] hover:text-[#FFD166]"
+            >
+              <svg id="eyeIcon" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+            </button>
+          </div>
+          <p id="loginErrorMsg" class="mt-2 hidden text-xs font-semibold text-rose-400">Senha incorreta. Tente novamente.</p>
+        </div>
+
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button id="cancelLoginBtn" type="button" class="rounded-xl border border-[#F5B82E]/20 bg-[#121212] px-4 py-2.5 text-xs font-semibold text-[#FAF7F0]/80 hover:bg-[#1A1A1A]">
+            Cancelar
+          </button>
+          <button type="submit" class="gold-btn rounded-xl px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider">
+            Acessar Painel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Painel do Responsável -->
+  <div id="adminPanelModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/85 p-3 sm:p-6 backdrop-blur-sm">
+    <div class="card-dark mx-auto max-w-5xl rounded-2xl border-[#F5B82E]/35 p-5 sm:p-7">
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#F5B82E]/15 pb-4">
+        <div>
+          <span class="rounded-md bg-[#F5B82E]/15 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-widest text-[#FFD166]">ADMIN</span>
+          <h2 class="font-display mt-1 text-2xl font-bold text-[#FAF7F0] sm:text-3xl">Painel do Responsável — Studio 410</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="lockAdminBtn" type="button" class="rounded-xl border border-rose-500/40 bg-rose-950/40 px-3.5 py-2 text-xs font-bold text-rose-200 hover:bg-rose-900/50">
+            Bloquear
+          </button>
+          <button id="closeAdminPanelBtn" type="button" class="rounded-xl border border-[#F5B82E]/25 bg-[#121212] px-3 py-2 text-xs font-bold text-[#FAF7F0]">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Abas do Painel -->
+      <div class="mb-6 flex flex-wrap gap-2">
+        <button data-tab="resumo" class="admin-tab gold-btn rounded-xl px-4 py-2 text-xs font-extrabold uppercase">Resumo & Caixa</button>
+        <button data-tab="identidade" class="admin-tab rounded-xl border border-[#F5B82E]/25 bg-[#121212] px-4 py-2 text-xs font-semibold text-[#FAF7F0]">Identidade & Redes</button>
+        <button data-tab="servicos" class="admin-tab rounded-xl border border-[#F5B82E]/25 bg-[#121212] px-4 py-2 text-xs font-semibold text-[#FAF7F0]">Serviços & Equipe</button>
+        <button data-tab="autonomia" class="admin-tab rounded-xl border border-[#F5B82E]/25 bg-[#121212] px-4 py-2 text-xs font-semibold text-[#FAF7F0]">Studio 410</button>
+        <button data-tab="seguranca" class="admin-tab rounded-xl border border-[#F5B82E]/25 bg-[#121212] px-4 py-2 text-xs font-semibold text-[#FAF7F0]">Senha & Backup</button>
+      </div>
+
+      <!-- Aba 1: Resumo -->
+      <div id="tab-resumo" class="admin-tab-content space-y-5">
+        <div class="grid gap-4 sm:grid-cols-3">
+          <div class="rounded-xl border border-[#F5B82E]/20 bg-[#0B0B0B] p-4">
+            <p class="text-xs uppercase text-[#A8A29E]">Faturamento Previsto</p>
+            <p id="adminRevenue" class="mt-1 text-2xl font-extrabold text-[#FFD166]">R$ 0,00</p>
+          </div>
+          <div class="rounded-xl border border-[#F5B82E]/20 bg-[#0B0B0B] p-4">
+            <p class="text-xs uppercase text-[#A8A29E]">Agendamentos</p>
+            <p id="adminCount" class="mt-1 text-2xl font-extrabold text-[#FAF7F0]">0</p>
+          </div>
+          <div class="rounded-xl border border-[#F5B82E]/20 bg-[#0B0B0B] p-4">
+            <p class="text-xs uppercase text-[#A8A29E]">Ticket Médio</p>
+            <p id="adminTicket" class="mt-1 text-2xl font-extrabold text-[#FFD166]">R$ 0,00</p>
+          </div>
+        </div>
+
+        <div id="meus-horarios" class="rounded-xl border border-[#F5B82E]/20 bg-[#090909] p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-widest text-[#F5B82E]">Agenda do Responsável</p>
+              <h3 class="font-display text-2xl font-bold text-[#FAF7F0]">Atendimentos a Serem Feitos</h3>
+            </div>
+            <button id="hideMySchedulesBtn" type="button" class="rounded-xl border border-[#F5B82E]/30 bg-[#141414] px-3 py-1.5 text-xs font-bold text-[#FFD166] hover:border-[#FFD166]">
+              Limpar Lista
+            </button>
+          </div>
+          <div id="appointmentsList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Aba 2: Identidade & Redes Sociais -->
+      <div id="tab-identidade" class="admin-tab-content hidden space-y-6">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label class="mb-1 block text-xs font-bold uppercase text-[#FFD166]">Endereço</label>
+            <input id="cfgAddress" type="text" class="w-full rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3.5 py-2 text-sm text-[#FAF7F0]" />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-bold uppercase text-[#FFD166]">WhatsApp do Studio (apenas números)</label>
+            <input id="cfgWhatsapp" type="text" class="w-full rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3.5 py-2 text-sm text-[#FAF7F0]" />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-bold uppercase text-[#FFD166]">Instagram</label>
+            <input id="cfgInstagram" type="text" class="w-full rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3.5 py-2 text-sm text-[#FAF7F0]" />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-bold uppercase text-[#FFD166]">Logótipo Circular (Imagem)</label>
+            <input id="cfgLogoFile" type="file" accept="image/*" class="w-full rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3 py-2 text-xs text-[#A8A29E]" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="mb-1 block text-xs font-bold uppercase text-[#FFD166]">Imagem de Fundo do Cabeçalho / Banner Principal</label>
+            <div class="flex flex-wrap items-center gap-3">
+              <input id="cfgHeroBgFile" type="file" accept="image/*" class="flex-1 rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3 py-2 text-xs text-[#A8A29E]" />
+              <button id="clearHeroBgBtn" type="button" class="rounded-xl border border-rose-500/35 bg-rose-950/30 px-3.5 py-2 text-xs font-bold text-rose-200 hover:bg-rose-900/40">Remover Imagem de Fundo</button>
+            </div>
+          </div>
+        </div>
+        <button id="saveIdentityBtn" type="button" class="gold-btn rounded-xl px-5 py-2.5 text-xs font-extrabold uppercase">Salvar Identidade</button>
+
+        <div class="rounded-xl border border-[#F5B82E]/20 bg-[#0B0B0B] p-4 space-y-4">
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-[#FFD166]">Outras Redes Sociais</h3>
+            <p class="text-xs text-[#A8A29E]">Adicione TikTok, Facebook, YouTube, Site ou qualquer outra rede social com link.</p>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-3">
+            <input id="newSocialNetwork" type="text" placeholder="Rede (ex.: TikTok, Facebook)" class="rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3.5 py-2 text-sm text-[#FAF7F0]" />
+            <input id="newSocialHandle" type="text" placeholder="@usuario ou nome" class="rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3.5 py-2 text-sm text-[#FAF7F0]" />
+            <div class="flex gap-2">
+              <input id="newSocialUrl" type="url" placeholder="https://..." class="flex-1 rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3.5 py-2 text-sm text-[#FAF7F0]" />
+              <button id="addSocialBtn" type="button" class="gold-btn rounded-xl px-4 py-2 text-xs font-extrabold uppercase">Adicionar</button>
+            </div>
+          </div>
+          <div id="adminSocialList" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- Aba 3: Serviços & Equipe -->
+      <div id="tab-servicos" class="admin-tab-content hidden space-y-6">
+        <div class="rounded-xl border border-[#F5B82E]/20 bg-[#0B0B0B] p-4 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#FFD166]">Novo Serviço com Várias Fotos</p>
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <input id="newServiceName" type="text" placeholder="Nome do serviço" class="rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3.5 py-2 text-sm text-[#FAF7F0]" />
+            <input id="newServicePrice" type="number" step="0.01" placeholder="Preço (R$)" class="rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3.5 py-2 text-sm text-[#FAF7F0]" />
+            <input id="newServicePhotoUrl" type="url" placeholder="Adicionar link de foto (opcional)" class="rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3.5 py-2 text-sm text-[#FAF7F0]" />
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div class="space-y-1">
+              <label class="block text-xs font-semibold text-[#FFD166]">Selecionar uma ou várias fotos do dispositivo:</label>
+              <input id="newServicePhotoFiles" type="file" accept="image/*" multiple class="rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3 py-1.5 text-xs text-[#A8A29E]" />
+              <p id="newServicePhotoStatus" class="text-xs text-[#A8A29E]">Nenhuma foto selecionada ainda.</p>
+            </div>
+            <button id="addServiceBtn" type="button" class="gold-btn rounded-xl px-5 py-2.5 text-xs font-extrabold uppercase">Adicionar Serviço</button>
+          </div>
+        </div>
+        <div id="adminServicesList" class="space-y-3"></div>
+
+        <div class="border-t border-[#F5B82E]/20 pt-5 space-y-4">
+          <div class="rounded-xl border border-[#F5B82E]/20 bg-[#0B0B0B] p-4 space-y-3">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#FFD166]">Equipe / Especialidades & Fotos</p>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <input id="newSpecialtyInput" type="text" placeholder="Ex.: Especialista em Mechas & Luzes" class="rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3.5 py-2 text-sm text-[#FAF7F0]" />
+              <input id="newSpecialtyPhotoUrl" type="url" placeholder="Link de foto (opcional)" class="rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3.5 py-2 text-sm text-[#FAF7F0]" />
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div class="space-y-1">
+                <label class="block text-xs font-semibold text-[#FFD166]">Selecionar uma ou várias fotos:</label>
+                <input id="newSpecialtyPhotoFiles" type="file" accept="image/*" multiple class="rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3 py-1.5 text-xs text-[#A8A29E]" />
+                <p id="newSpecialtyPhotoStatus" class="text-xs text-[#A8A29E]">Nenhuma foto selecionada ainda.</p>
+              </div>
+              <button id="addSpecialtyBtn" type="button" class="gold-btn rounded-xl px-5 py-2.5 text-xs font-extrabold uppercase">Adicionar</button>
+            </div>
+          </div>
+          <div id="adminStaffList" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Aba 4: Autonomia Total do Site -->
+      <div id="tab-autonomia" class="admin-tab-content hidden space-y-6">
+        <div class="rounded-xl border border-[#F5B82E]/20 bg-[#0B0B0B] p-4 space-y-4">
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-[#FFD166]">Textos Principais & Cores do Site</h3>
+            <p class="text-xs text-[#A8A29E]">Altere qualquer título, descrição, horário, rodapé ou cor do site em tempo real.</p>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-xs font-bold uppercase text-[#FFD166]">Nome do Studio / Marca</label>
+              <input id="cfgBrandName" type="text" class="w-full rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3.5 py-2 text-sm text-[#FAF7F0]" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-bold uppercase text-[#FFD166]">Subtítulo do Topo</label>
+              <input id="cfgBrandSubtitle" type="text" class="w-full rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3.5 py-2 text-sm text-[#FAF7F0]" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="mb-1 block text-xs font-bold uppercase text-[#FFD166]">Etiqueta / Destaque do Banner</label>
+              <input id="cfgHeroBadge" type="text" class="w-full rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3.5 py-2 text-sm text-[#FAF7F0]" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-bold uppercase text-[#FFD166]">Título (antes do destaque dourado)</label>
+              <input id="cfgHeroTitlePrefix" type="text" class="w-full rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3.5 py-2 text-sm text-[#FAF7F0]" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-bold uppercase text-[#FFD166]">Texto do Expediente</label>
+              <input id="cfgHoursText" type="text" class="w-full rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3.5 py-2 text-sm text-[#FAF7F0]" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="mb-1 block text-xs font-bold uppercase text-[#FFD166]">Descrição Principal do Banner</label>
+              <textarea id="cfgHeroSubtitle" rows="2" class="w-full rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3.5 py-2 text-sm text-[#FAF7F0]"></textarea>
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-bold uppercase text-[#FFD166]">Botão Principal</label>
+              <input id="cfgHeroPrimaryCta" type="text" class="w-full rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3.5 py-2 text-sm text-[#FAF7F0]" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-bold uppercase text-[#FFD166]">Texto do Rodapé</label>
+              <input id="cfgFooterText" type="text" class="w-full rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3.5 py-2 text-sm text-[#FAF7F0]" />
+            </div>
+          </div>
+
+          <div class="grid gap-3 sm:grid-cols-3 pt-1">
+            <div>
+              <label class="mb-1 block text-xs font-bold uppercase text-[#FFD166]">Cor Principal (Dourado)</label>
+              <input id="cfgGoldColor" type="color" class="h-10 w-full cursor-pointer rounded-xl border border-[#F5B82E]/25 bg-[#090909] p-1" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-bold uppercase text-[#FFD166]">Cor de Fundo Geral</label>
+              <input id="cfgBgColor" type="color" class="h-10 w-full cursor-pointer rounded-xl border border-[#F5B82E]/25 bg-[#090909] p-1" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-bold uppercase text-[#FFD166]">Cor dos Cartões</label>
+              <input id="cfgCardColor" type="color" class="h-10 w-full cursor-pointer rounded-xl border border-[#F5B82E]/25 bg-[#090909] p-1" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            <button id="saveAutonomyBtn" type="button" class="gold-btn rounded-xl px-5 py-2.5 text-xs font-extrabold uppercase">Aplicar Alterações no Site</button>
+            <button id="resetAutonomyBtn" type="button" class="rounded-xl border border-[#F5B82E]/30 bg-[#141414] px-4 py-2.5 text-xs font-bold text-[#FAF7F0] hover:border-[#FFD166]">Restaurar Padrão</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aba 5: Senha & Backup -->
+      <div id="tab-seguranca" class="admin-tab-content hidden space-y-6">
+        <div class="rounded-xl border border-[#F5B82E]/20 bg-[#0B0B0B] p-4 space-y-3">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-[#FFD166]">Alterar Senha do Painel</h3>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <input id="newAdminPass" type="password" placeholder="Nova senha" class="rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3.5 py-2 text-sm text-[#FAF7F0]" />
+            <input id="confirmAdminPass" type="password" placeholder="Confirmar nova senha" class="rounded-xl border border-[#F5B82E]/25 bg-[#090909] px-3.5 py-2 text-sm text-[#FAF7F0]" />
+          </div>
+          <button id="saveNewPassBtn" type="button" class="gold-btn rounded-xl px-4 py-2 text-xs font-extrabold uppercase">Salvar Nova Senha</button>
+          <p id="passFeedback" class="text-xs font-semibold text-emerald-400"></p>
+        </div>
+
+        <div class="rounded-xl border border-[#F5B82E]/20 bg-[#0B0B0B] p-4 space-y-3">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-[#FFD166]">Backup dos Dados</h3>
+          <div class="flex flex-wrap gap-2">
+            <button id="exportBackupBtn" type="button" class="rounded-xl border border-[#F5B82E]/35 bg-[#121212] px-4 py-2 text-xs font-bold text-[#FFD166]">Exportar Backup (JSON)</button>
+            <label class="cursor-pointer rounded-xl border border-[#F5B82E]/35 bg-[#121212] px-4 py-2 text-xs font-bold text-[#FAF7F0]">
+              Importar Backup
+              <input id="importBackupInput" type="file" accept=".json" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'studio410_data_v5';
+    const DEFAULT_PASS = 'Studio410@2026';
+
+    const defaultState = {
+      pass: DEFAULT_PASS,
+      identity: {
+        brandName: 'Studio 410',
+        brandSubtitle: 'Centro de Beleza • Manaus',
+        heroBadge: 'Atendimento até às 17:00 • Adrianópolis, Manaus - AM',
+        heroTitlePrefix: 'Realce o seu brilho no',
+        heroSubtitle: 'Cuidado capilar, alisamentos, cortes, coloração, sobrancelhas e maquiagem com hora marcada e lembrete de 1 hora antes no WhatsApp.',
+        heroPrimaryCta: 'Marcar Atendimento',
+        hoursText: '09:00 às 17:00',
+        footerText: 'Studio 410 • Av. Mário Ypiranga, 410, Adrianópolis, Manaus - AM',
+        address: 'Av. Mário Ypiranga, 410 — Adrianópolis',
+        whatsapp: '5592992554667',
+        instagram: '@salaostudio410',
+        logo: '',
+        heroBg: '',
+        goldColor: '#F5B82E',
+        bgColor: '#050505',
+        cardColor: '#121212',
+        socials: [
+          { id: 'soc_ig', network: 'Instagram', handle: '@salaostudio410', url: 'https://instagram.com' }
+        ]
+      },
+      services: [
+        { id: 's1', name: 'Escova & Finalização', price: 75, photos: [] },
+        { id: 's2', name: 'Progressiva Orgânica', price: 180, photos: [] },
+        { id: 's3', name: 'Corte & Visagismo', price: 85, photos: [] },
+        { id: 's4', name: 'Design de Sobrancelhas', price: 55, photos: [] }
+      ],
+      staff: [
+        { id: 'p1', name: 'Especialista em Alisamentos', role: 'Alisamentos, selagem e tratamento de frizz' },
+        { id: 'p2', name: 'Especialista em Cortes & Coloração', role: 'Cortes femininos/masculinos, coloração e mechas' },
+        { id: 'p3', name: 'Designer de Sobrancelhas & Make', role: 'Design de sobrancelhas, henna e maquiagem' }
+      ],
+      bookings: []
+    };
+
+    function normalizePhotos(svc) {
+      if (Array.isArray(svc.photos)) return svc.photos.filter(Boolean);
+      if (svc.photo) return [svc.photo];
+      return [];
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('studio410_data_v4') || localStorage.getItem('studio410_data_v3') || localStorage.getItem('studio410_data_v2');
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+
+        const mergedIdentity = {
+          ...defaultState.identity,
+          ...(parsed.identity || {})
+        };
+        if (!Array.isArray(mergedIdentity.socials)) {
+          mergedIdentity.socials = [
+            { id: 'soc_ig', network: 'Instagram', handle: mergedIdentity.instagram || '@salaostudio410', url: 'https://instagram.com' }
+          ];
+        }
+
+        const mergedServices = Array.isArray(parsed.services) && parsed.services.length
+          ? parsed.services.map((s, idx) => ({
+              id: s.id || 's_' + idx,
+              name: s.name || 'Serviço',
+              price: Number(s.price || 0),
+              photos: normalizePhotos(s)
+            }))
+          : structuredClone(defaultState.services);
+
+        const mergedStaff = Array.isArray(parsed.staff) && parsed.staff.length
+          ? parsed.staff.map((p, idx) => ({
+              id: p.id || 'p_' + idx,
+              name: p.name || 'Profissional',
+              role: p.role || 'Atendimento especializado no Studio 410'
+            }))
+          : structuredClone(defaultState.staff);
+
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          identity: mergedIdentity,
+          services: mergedServices,
+          staff: mergedStaff,
+          pass: parsed.pass || DEFAULT_PASS
+        };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    let state = loadState();
+    let draftServicePhotos = [];
+    let draftSpecialtyPhotos = [];
+    let activeServiceIdForPhotos = null;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function formatBRL(val) {
+      return Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function computeOneHourBefore(timeStr) {
+      if (!timeStr || !timeStr.includes(':')) return '--:--';
+      const [h, m] = timeStr.split(':').map(Number);
+      const totalMins = h * 60 + m - 60;
+      const wrapped = ((totalMins % 1440) + 1440) % 1440;
+      const rh = String(Math.floor(wrapped / 60)).padStart(2, '0');
+      const rm = String(wrapped % 60).padStart(2, '0');
+      return `${rh}:${rm}`;
+    }
+
+    function cleanPhone(phone) {
+      const digits = String(phone || '').replace(/\D/g, '');
+      if (!digits) return '';
+      return digits.startsWith('55') ? digits : `55${digits}`;
+    }
+
+    function buildReminderWhatsAppUrl(booking) {
+      const phone = cleanPhone(booking.clientPhone);
+      const reminderTime = computeOneHourBefore(booking.time);
+      const text = `Olá ${booking.clientName}! Passando para lembrar do seu atendimento no *Studio 410* daqui a 1 hora (aviso das ${reminderTime}):\n\n• Horário marcado: ${booking.date} às ${booking.time}\n• Serviço(s): ${booking.services.map(s => s.name).join(', ')}\n• Profissional: ${booking.staffName}\n• Endereço: ${state.identity.address}\n\nTe aguardamos!`;
+      return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+    }
+
+    function downloadIcs(booking) {
+      const [year, month, day] = booking.date.split('-').map(Number);
+      const [hour, minute] = booking.time.split(':').map(Number);
+      const pad = n => String(n).padStart(2, '0');
+      const startStamp = `${year}${pad(month)}${pad(day)}T${pad(hour)}${pad(minute)}00`;
+      const endDate = new Date(year, month - 1, day, hour + 1, minute);
+      const endStamp = `${endDate.getFullYear()}${pad(endDate.getMonth() + 1)}${pad(endDate.getDate())}T${pad(endDate.getHours())}${pad(endDate.getMinutes())}00`;
+
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Studio 410//Agendamento//PT',
+        'BEGIN:VEVENT',
+        `DTSTART:${startStamp}`,
+        `DTEND:${endStamp}`,
+        `SUMMARY:Atendimento - Studio 410 (${booking.services.map(s => s.name).join(', ')})`,
+        `LOCATION:${state.identity.address}`,
+        `DESCRIPTION:Profissional: ${booking.staffName}. Lembrete 1h antes: ${computeOneHourBefore(booking.time)}.`,
+        'BEGIN:VALARM',
+        'TRIGGER:-PT1H',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:Lembrete Studio 410 em 1 hora',
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `studio-410-${booking.date}-${booking.time.replace(':', '')}.ics`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function getSocialIconSvg(social) {
+      const key = `${social.network || ''} ${social.url || ''} ${social.handle || ''}`.toLowerCase();
+      if (key.includes('insta')) {
+        return `<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>`;
+      }
+      if (key.includes('face')) {
+        return `<svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.5H7.6v3.2h2.8V22h3.1z"/></svg>`;
+      }
+      if (key.includes('tiktok')) {
+        return `<svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.6 6.4a4.8 4.8 0 0 1-3.1-1.1V15a6.5 6.5 0 1 1-5.6-6.4v3.3a3.2 3.2 0 1 0 2.3 3.1V2h3.3a4.8 4.8 0 0 0 3.1 4.4z"/></svg>`;
+      }
+      if (key.includes('youtube') || key.includes('yt')) {
+        return `<svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.9.4A3 3 0 0 0 1 7.5 31.4 31.4 0 0 0 1 12a31.4 31.4 0 0 0 0 4.5 3 3 0 0 0 2.1 2.1C5 19 12 19 12 19s7 0 8.9-.4a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 23 12a31.4 31.4 0 0 0 0-4.5zM9.8 15.1V8.9l5.4 3.1-5.4 3.1z"/></svg>`;
+      }
+      if (key.includes('whats')) {
+        return `<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`;
+      }
+      return `<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`;
+    }
+
+    function renderSocials() {
+      const socials = Array.isArray(state.identity.socials) ? state.identity.socials : [];
+
+      document.getElementById('heroSocialSummary').innerHTML = socials.length
+        ? `<span class="inline-flex flex-wrap items-center gap-2">${socials.map(s => {
+            const href = s.url && (s.url.startsWith('http://') || s.url.startsWith('https://')) ? s.url : '#';
+            const titleText = s.handle || s.network || 'Rede social';
+            return `<a href="${href}" target="_blank" rel="noopener noreferrer" title="${titleText}" aria-label="${titleText}" class="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[#F5B82E]/25 bg-[#121212] text-[#FFD166] hover:border-[#FFD166] transition">${getSocialIconSvg(s)}</a>`;
+          }).join('')}</span>`
+        : `<span class="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[#F5B82E]/25 bg-[#121212] text-[#FFD166]" title="${state.identity.instagram || 'Instagram'}">${getSocialIconSvg({ network: 'Instagram', handle: state.identity.instagram })}</span>`;
+
+      document.getElementById('heroSocialLinks').innerHTML = socials.map(s => {
+        const href = s.url && (s.url.startsWith('http://') || s.url.startsWith('https://')) ? s.url : '#';
+        const titleText = s.handle || s.network || 'Rede social';
+        return `<a href="${href}" target="_blank" rel="noopener noreferrer" title="${titleText}" aria-label="${titleText}" class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#F5B82E]/25 bg-[#0E0E0E]/90 text-[#FFD166] hover:border-[#FFD166] hover:bg-[#161616] transition">${getSocialIconSvg(s)}</a>`;
+      }).join('');
+
+      document.getElementById('footerSocialLinks').innerHTML = socials.map(s => {
+        const href = s.url && (s.url.startsWith('http://') || s.url.startsWith('https://')) ? s.url : '#';
+        const titleText = s.handle || s.network || 'Rede social';
+        return `<a href="${href}" target="_blank" rel="noopener noreferrer" title="${titleText}" aria-label="${titleText}" class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#F5B82E]/25 bg-[#111111] text-[#FFD166] hover:border-[#FFD166] transition">${getSocialIconSvg(s)}</a>`;
+      }).join('');
+    }
+
+    function applyThemeAndTexts() {
+      const idn = state.identity;
+      const gold = idn.goldColor || '#F5B82E';
+      const bg = idn.bgColor || '#050505';
+      const card = idn.cardColor || '#121212';
+
+      document.documentElement.style.setProperty('--gold-main', gold);
+      document.documentElement.style.setProperty('--gold-bright', gold);
+      document.documentElement.style.setProperty('--amber-glow', gold);
+      document.documentElement.style.setProperty('--bg-void', bg);
+      document.documentElement.style.setProperty('--bg-surface', bg);
+      document.documentElement.style.setProperty('--bg-elevated', card);
+      document.body.style.backgroundColor = bg;
+      const topHeader = document.querySelector('#mainSiteView > header');
+      if (topHeader) topHeader.style.backgroundColor = bg;
+
+      const brand = idn.brandName || 'Studio 410';
+      document.title = `${brand} | Centro de Beleza — Adrianópolis, Manaus`;
+      document.getElementById('headerBrandName').textContent = brand;
+      document.getElementById('headerBrandSubtitle').textContent = idn.brandSubtitle || 'Centro de Beleza • Manaus';
+      document.getElementById('heroBadgeText').textContent = idn.heroBadge || '';
+      document.getElementById('heroTitlePrefixText').textContent = idn.heroTitlePrefix || '';
+      document.getElementById('heroTitleBrandText').textContent = brand;
+      document.getElementById('heroSubtitleText').textContent = idn.heroSubtitle || '';
+      document.getElementById('heroPrimaryCtaLink').textContent = idn.heroPrimaryCta || 'Marcar Atendimento';
+      document.getElementById('heroHoursText').textContent = idn.hoursText || '09:00 às 17:00';
+      document.getElementById('footerTextEl').textContent = idn.footerText || `${brand} • ${idn.address}`;
+    }
+
+    function renderPublic() {
+      applyThemeAndTexts();
+      const waHref = `https://wa.me/${cleanPhone(state.identity.whatsapp)}`;
+      document.getElementById('heroAddress').textContent = state.identity.address;
+      const headerWa = document.getElementById('headerWhatsappBtn');
+      const mobileWa = document.getElementById('mobileWhatsappBtn');
+      if (headerWa) headerWa.href = waHref;
+      if (mobileWa) mobileWa.href = waHref;
+
+      const heroBgLayer = document.getElementById('heroBgLayer');
+      const heroBgOverlay = document.getElementById('heroBgOverlay');
+      if (state.identity.heroBg) {
+        heroBgLayer.style.backgroundImage = `url("${state.identity.heroBg}")`;
+        heroBgLayer.classList.remove('hidden');
+        heroBgOverlay.classList.remove('hidden');
+      } else {
+        heroBgLayer.style.backgroundImage = '';
+        heroBgLayer.classList.add('hidden');
+        heroBgOverlay.classList.add('hidden');
+      }
+
+      renderSocials();
+
+      const headerImg = document.getElementById('headerLogoImg');
+      const headerFallback = document.getElementById('headerLogoFallback');
+      const heroImg = document.getElementById('heroLogoImg');
+      const heroFallback = document.getElementById('heroLogoFallback');
+
+      if (state.identity.logo) {
+        headerImg.src = state.identity.logo;
+        headerImg.classList.remove('hidden');
+        headerFallback.classList.add('hidden');
+        heroImg.src = state.identity.logo;
+        heroImg.classList.remove('hidden');
+        heroFallback.classList.add('hidden');
+      } else {
+        headerImg.classList.add('hidden');
+        headerFallback.classList.remove('hidden');
+        heroImg.classList.add('hidden');
+        heroFallback.classList.remove('hidden');
+      }
+
+      const serviceCardsHtml = state.services.map(s => {
+        const photos = normalizePhotos(s);
+        const firstPhoto = photos[0] || '';
+        const clickableAttr = photos.length
+          ? `onclick="openServicePhotosPage('${s.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openServicePhotosPage('${s.id}');}"`
+          : '';
+        return `
+          <div ${clickableAttr} class="card-dark overflow-hidden rounded-2xl flex flex-col ${photos.length ? 'cursor-pointer' : ''}">
+            ${firstPhoto
+              ? `<div class="h-44 w-full overflow-hidden border-b border-[#F5B82E]/15 bg-[#090909]">
+                   <img src="${firstPhoto}" alt="${s.name}" class="h-full w-full object-cover" />
+                 </div>`
+              : `<div class="flex h-36 w-full items-center justify-center border-b border-[#F5B82E]/15 bg-[#090909] text-center p-4">
+                   <span class="font-display text-2xl font-bold text-[#FFD166]/70">Studio 410</span>
+                 </div>`
+            }
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <h3 class="font-display text-xl font-bold text-[#FAF7F0]">${s.name}</h3>
+              <p class="mt-2 text-lg font-extrabold text-[#FFD166]">${formatBRL(s.price)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const staffCardsHtml = state.staff.map(p => {
+        const photos = normalizePhotos(p);
+        const firstPhoto = photos[0] || '';
+        return `
+          <div class="card-dark overflow-hidden rounded-2xl flex flex-col">
+            ${firstPhoto
+              ? `<div class="h-44 w-full overflow-hidden border-b border-[#F5B82E]/15 bg-[#090909]">
+                   <img src="${firstPhoto}" alt="${p.name}" class="h-full w-full object-cover" />
+                 </div>`
+              : ''
+            }
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-1.5">
+              <h3 class="font-display text-2xl font-bold text-[#FAF7F0]">${p.name}</h3>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('servicesGrid').innerHTML = serviceCardsHtml + staffCardsHtml;
+
+      document.getElementById('bookingServicesList').innerHTML = state.services.map(s => `
+        <label class="flex cursor-pointer items-center justify-between rounded-xl border border-[#F5B82E]/20 bg-[#0B0B0B] px-3.5 py-2.5 text-sm hover:border-[#FFD166]">
+          <span class="flex items-center gap-2.5">
+            <input type="checkbox" name="serviceChk" value="${s.id}" data-price="${s.price}" class="accent-[#F5B82E]" />
+            <span>${s.name}</span>
+          </span>
+          <span class="font-bold text-[#FFD166]">${formatBRL(s.price)}</span>
+        </label>
+      `).join('');
+
+      document.getElementById('bookingStaff').innerHTML = state.staff.map(p => {
+        const label = p.role ? `${p.name} — ${p.role}` : p.name;
+        return `<option value="${p.name}">${label}</option>`;
+      }).join('');
+
+      updateBookingSummary();
+      renderAppointments();
+    }
+
+    window.openServicePhotosPage = serviceId => {
+      const svc = state.services.find(s => s.id === serviceId);
+      if (!svc) return;
+      const photos = normalizePhotos(svc);
+      if (!photos.length) return;
+
+      activeServiceIdForPhotos = svc.id;
+      document.getElementById('pageServiceTitle').textContent = svc.name;
+      document.getElementById('pageServicePrice').textContent = formatBRL(svc.price);
+
+      const mainImg = document.getElementById('pageMainPhoto');
+      const thumbsBox = document.getElementById('pageServiceThumbs');
+
+      const setActivePhoto = idx => {
+        mainImg.src = photos[idx];
+        mainImg.alt = `${svc.name} - foto ${idx + 1}`;
+        [...thumbsBox.children].forEach((btn, i) => {
+          btn.className = i === idx
+            ? 'h-20 w-full overflow-hidden rounded-xl border-2 border-[#FFD166] bg-[#090909]'
+            : 'h-20 w-full overflow-hidden rounded-xl border border-[#F5B82E]/25 bg-[#090909] opacity-75 hover:opacity-100';
+        });
+      };
+
+      thumbsBox.innerHTML = photos.map((src, i) => `
+        <button type="button" onclick="selectPagePhotoThumb(${i})">
+          <img src="${src}" alt="${svc.name} miniatura ${i + 1}" class="h-full w-full object-cover" />
+        </button>
+      `).join('');
+
+      window.selectPagePhotoThumb = setActivePhoto;
+      setActivePhoto(0);
+
+      document.getElementById('mainSiteView').classList.add('hidden');
+      document.getElementById('servicePhotosPageView').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    };
+
+    function returnToMainSite(scrollTargetId) {
+      document.getElementById('servicePhotosPageView').classList.add('hidden');
+      document.getElementById('mainSiteView').classList.remove('hidden');
+      if (scrollTargetId) {
+        const el = document.getElementById(scrollTargetId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        document.getElementById('servicos').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    document.getElementById('backFromPhotosBtn').addEventListener('click', () => returnToMainSite('servicos'));
+    document.getElementById('bookThisServiceFromPageBtn').addEventListener('click', () => {
+      if (activeServiceIdForPhotos) {
+        const chk = document.querySelector(`input[name="serviceChk"][value="${activeServiceIdForPhotos}"]`);
+        if (chk && !chk.checked) {
+          chk.checked = true;
+          updateBookingSummary();
+        }
+      }
+      returnToMainSite('agendar');
+    });
+
+    function updateBookingSummary() {
+      const checked = [...document.querySelectorAll('input[name="serviceChk"]:checked')];
+      const total = checked.reduce((acc, el) => acc + Number(el.dataset.price || 0), 0);
+      document.getElementById('bookingTotal').textContent = formatBRL(total);
+      const timeVal = document.getElementById('bookingTime').value;
+      document.getElementById('previewReminderTime').textContent = computeOneHourBefore(timeVal);
+    }
+
+    window.completeBooking = bookingId => {
+      state.bookings = state.bookings.map(b => b.id === bookingId ? { ...b, completed: true, completedAt: new Date().toISOString() } : b);
+      saveState();
+      renderAppointments();
+      if (!adminPanelModal.classList.contains('hidden')) {
+        renderAdminData();
+      }
+    };
+
+    function renderAppointments() {
+      const listEl = document.getElementById('appointmentsList');
+      if (!isResponsibleUnlocked) {
+        listEl.innerHTML = '';
+        return;
+      }
+      const pending = state.bookings.filter(b => !b.completed);
+      if (!pending.length) {
+        listEl.innerHTML = `<div class="card-dark rounded-2xl p-6 text-center text-sm text-[#A8A29E]">Nenhum atendimento pendente a ser feito no momento.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = pending.slice().reverse().map(b => {
+        const reminderAt = computeOneHourBefore(b.time);
+        return `
+          <div class="card-dark flex flex-col justify-between gap-4 rounded-2xl p-4 sm:flex-row sm:items-center">
+            <div class="space-y-1 text-sm">
+              <p class="font-bold text-[#FAF7F0]">${b.clientName} (${b.clientPhone}) • <span class="text-[#FFD166]">${b.date} às ${b.time}</span></p>
+              <p class="text-xs text-[#A8A29E]">Serviços: ${b.services.map(s => s.name).join(', ')} • Profissional: ${b.staffName}</p>
+              <p class="text-xs font-semibold text-[#FFD166]">Aviso 1h antes: ${reminderAt} • Total: ${formatBRL(b.total)}</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="completeBooking('${b.id}')" class="rounded-xl border border-emerald-500/45 bg-emerald-950/50 px-3.5 py-2 text-xs font-extrabold uppercase text-emerald-300 hover:bg-emerald-900/60 transition">
+                Confirmar Conclusão
+              </button>
+              <a href="${buildReminderWhatsAppUrl(b)}" target="_blank" rel="noopener noreferrer" class="gold-btn rounded-xl px-3.5 py-2 text-xs font-extrabold">
+                Lembrete WhatsApp
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener('change', e => {
+      if (e.target.matches('input[name="serviceChk"]') || e.target.id === 'bookingTime') {
+        updateBookingSummary();
+      }
+    });
+
+    document.getElementById('bookingForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const checked = [...document.querySelectorAll('input[name="serviceChk"]:checked')];
+      if (!checked.length) {
+        alert('Selecione pelo menos um serviço.');
+        return;
+      }
+
+      const selectedServices = checked.map(el => {
+        const found = state.services.find(s => s.id === el.value);
+        return found || { id: el.value, name: 'Serviço', price: Number(el.dataset.price || 0) };
+      });
+
+      const booking = {
+        id: 'bk_' + Date.now(),
+        clientName: document.getElementById('clientName').value.trim(),
+        clientPhone: document.getElementById('clientPhone').value.trim(),
+        staffName: document.getElementById('bookingStaff').value,
+        date: document.getElementById('bookingDate').value,
+        time: document.getElementById('bookingTime').value,
+        services: selectedServices,
+        total: selectedServices.reduce((acc, s) => acc + Number(s.price || 0), 0),
+        completed: false
+      };
+
+      state.bookings.push(booking);
+      saveState();
+      renderAppointments();
+
+      const reminderAt = computeOneHourBefore(booking.time);
+      const confCard = document.getElementById('confirmationCard');
+      confCard.classList.remove('hidden');
+      document.getElementById('confReminderBadge').textContent = `Aviso 1h antes: ${reminderAt}`;
+      document.getElementById('confDetails').textContent = `${booking.clientName}, seu horário está marcado para ${booking.date} às ${booking.time} com ${booking.staffName} (${booking.services.map(s => s.name).join(', ')}) — Total ${formatBRL(booking.total)}.`;
+      document.getElementById('confClientWaBtn').href = buildReminderWhatsAppUrl(booking);
+      document.getElementById('confIcsBtn').onclick = () => downloadIcs(booking);
+
+      e.target.reset();
+      document.getElementById('bookingDate').valueAsDate = new Date();
+      updateBookingSummary();
+    });
+
+    // Consulta de Agendamentos do Cliente por Celular
+    const clientBookingsModal = document.getElementById('clientBookingsModal');
+    const clientLookupPhone = document.getElementById('clientLookupPhone');
+    const clientLookupResults = document.getElementById('clientLookupResults');
+
+    function openClientBookingsModal() {
+      clientLookupResults.innerHTML = `<p class="text-[#A8A29E]">Informe seu celular acima para consultar seus atendimentos agendados e já realizados.</p>`;
+      clientBookingsModal.classList.remove('hidden');
+      clientBookingsModal.classList.add('flex');
+      clientLookupPhone.focus();
+    }
+
+    function closeClientBookingsModal() {
+      clientBookingsModal.classList.add('hidden');
+      clientBookingsModal.classList.remove('flex');
+    }
+
+    function normalizePhoneKey(phone) {
+      const digits = String(phone || '').replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('55') && digits.length >= 12) return digits.slice(2);
+      return digits;
+    }
+
+    function getBookingDateTime(b) {
+      const [y, m, d] = String(b.date || '').split('-').map(Number);
+      const [hh, mm] = String(b.time || '00:00').split(':').map(Number);
+      if (!y || !m || !d) return null;
+      return new Date(y, m - 1, d, hh || 0, mm || 0);
+    }
+
+    function renderClientLookup(rawPhone) {
+      const key = normalizePhoneKey(rawPhone);
+      if (!key) {
+        clientLookupResults.innerHTML = `<p class="text-rose-400">Digite um número de celular válido.</p>`;
+        return;
+      }
+
+      const matches = state.bookings.filter(b => normalizePhoneKey(b.clientPhone) === key);
+      if (!matches.length) {
+        clientLookupResults.innerHTML = `
+          <div class="rounded-xl border border-[#F5B82E]/20 bg-[#090909] p-4 text-[#A8A29E]">
+            Nenhum atendimento encontrado para o número <strong class="text-[#FAF7F0]">${rawPhone}</strong>.
+          </div>
+        `;
+        return;
+      }
+
+      const now = new Date();
+      const upcoming = [];
+      const past = [];
+
+      matches.forEach(b => {
+        const dt = getBookingDateTime(b);
+        if (b.completed || (dt && dt < now)) {
+          past.push(b);
+        } else {
+          upcoming.push(b);
+        }
+      });
+
+      const renderCard = (b, statusLabel, badgeClass) => `
+        <div class="rounded-xl border border-[#F5B82E]/20 bg-[#090909] p-3.5 space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-[#FAF7F0]">${b.date} às ${b.time}</span>
+            <span class="rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${badgeClass}">${statusLabel}</span>
+          </div>
+          <p class="text-[#A8A29E]">Serviços: <strong class="text-[#FAF7F0]">${b.services.map(s => s.name).join(', ')}</strong></p>
+          <p class="text-[#A8A29E]">Profissional: <span class="text-[#FAF7F0]">${b.staffName}</span> • Total: <strong class="text-[#FFD166]">${formatBRL(b.total)}</strong></p>
+        </div>
+      `;
+
+      let html = '';
+      if (upcoming.length) {
+        html += `<div class="space-y-2"><p class="font-bold uppercase tracking-wider text-[#FFD166]">Agendados</p>${upcoming.slice().reverse().map(b => renderCard(b, 'Agendado', 'bg-[#F5B82E]/20 text-[#FFD166]')).join('')}</div>`;
+      }
+      if (past.length) {
+        html += `<div class="space-y-2"><p class="font-bold uppercase tracking-wider text-emerald-400">Já Realizados</p>${past.slice().reverse().map(b => renderCard(b, 'Já Realizado', 'bg-emerald-950/60 text-emerald-300 border border-emerald-500/30')).join('')}</div>`;
+      }
+
+      clientLookupResults.innerHTML = html;
+    }
+
+    document.getElementById('openClientBookingsBtn').addEventListener('click', openClientBookingsModal);
+    document.getElementById('closeClientBookingsModal').addEventListener('click', closeClientBookingsModal);
+    clientBookingsModal.addEventListener('click', e => {
+      if (e.target === clientBookingsModal) closeClientBookingsModal();
+    });
+    document.getElementById('clientLookupForm').addEventListener('submit', e => {
+      e.preventDefault();
+      renderClientLookup(clientLookupPhone.value);
+    });
+
+    // Login do Responsável
+    const loginModal = document.getElementById('loginModal');
+    const adminPanelModal = document.getElementById('adminPanelModal');
+    const passInput = document.getElementById('adminPasswordInput');
+    const loginError = document.getElementById('loginErrorMsg');
+
+    function openLogin() {
+      passInput.value = '';
+      passInput.type = 'password';
+      loginError.classList.add('hidden');
+      loginModal.classList.remove('hidden');
+      loginModal.classList.add('flex');
+      passInput.focus();
+    }
+
+    function closeLogin() {
+      loginModal.classList.add('hidden');
+      loginModal.classList.remove('flex');
+      passInput.value = '';
+      passInput.type = 'password';
+    }
+
+    document.getElementById('openAdminBtn').addEventListener('click', openLogin);
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenuDrawer = document.getElementById('mobileMenuDrawer');
+    if (mobileMenuBtn && mobileMenuDrawer) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenuDrawer.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenuDrawer.classList.add('hidden'));
+      });
+    }
+    document.getElementById('footerAdminBtn').addEventListener('click', openLogin);
+    document.getElementById('closeLoginModal').addEventListener('click', closeLogin);
+    document.getElementById('cancelLoginBtn').addEventListener('click', closeLogin);
+
+    document.getElementById('togglePasswordVisibility').addEventListener('click', () => {
+      passInput.type = passInput.type === 'password' ? 'text' : 'password';
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if (passInput.value === state.pass) {
+        closeLogin();
+        openAdminPanel();
+      } else {
+        loginError.classList.remove('hidden');
+      }
+    });
+
+    let isResponsibleUnlocked = false;
+
+    function syncResponsibleSchedulesVisibility() {
+      const listEl = document.getElementById('appointmentsList');
+      if (!listEl) return;
+      if (isResponsibleUnlocked) {
+        renderAppointments();
+      } else {
+        listEl.innerHTML = '';
+      }
+    }
+
+    function openAdminPanel() {
+      isResponsibleUnlocked = true;
+      syncResponsibleSchedulesVisibility();
+      renderAdminData();
+      adminPanelModal.classList.remove('hidden');
+    }
+
+    function closeAdminPanel() {
+      adminPanelModal.classList.add('hidden');
+    }
+
+    document.getElementById('closeAdminPanelBtn').addEventListener('click', closeAdminPanel);
+    document.getElementById('lockAdminBtn').addEventListener('click', () => {
+      isResponsibleUnlocked = false;
+      syncResponsibleSchedulesVisibility();
+      closeAdminPanel();
+      openLogin();
+    });
+    document.getElementById('hideMySchedulesBtn').addEventListener('click', () => {
+      isResponsibleUnlocked = false;
+      syncResponsibleSchedulesVisibility();
+    });
+
+    document.querySelectorAll('.admin-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.admin-tab').forEach(b => {
+          b.className = 'admin-tab rounded-xl border border-[#F5B82E]/25 bg-[#121212] px-4 py-2 text-xs font-semibold text-[#FAF7F0]';
+        });
+        btn.className = 'admin-tab gold-btn rounded-xl px-4 py-2 text-xs font-extrabold uppercase';
+
+        document.querySelectorAll('.admin-tab-content').forEach(sec => sec.classList.add('hidden'));
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.remove('hidden');
+      });
+    });
+
+    function renderAdminData() {
+      const revenue = state.bookings.reduce((acc, b) => acc + Number(b.total || 0), 0);
+      const count = state.bookings.length;
+      const ticket = count ? revenue / count : 0;
+
+      document.getElementById('adminRevenue').textContent = formatBRL(revenue);
+      document.getElementById('adminCount').textContent = String(count);
+      document.getElementById('adminTicket').textContent = formatBRL(ticket);
+
+      document.getElementById('cfgAddress').value = state.identity.address;
+      document.getElementById('cfgWhatsapp').value = state.identity.whatsapp;
+      document.getElementById('cfgInstagram').value = state.identity.instagram;
+
+      const socials = Array.isArray(state.identity.socials) ? state.identity.socials : [];
+      document.getElementById('adminSocialList').innerHTML = socials.length
+        ? socials.map(soc => `
+            <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#F5B82E]/15 bg-[#090909] px-3.5 py-2 text-xs">
+              <div>
+                <strong class="text-[#FFD166]">${soc.network}</strong>
+                ${soc.handle ? `<span class="text-[#FAF7F0]"> • ${soc.handle}</span>` : ''}
+                ${soc.url ? `<span class="text-[#A8A29E]"> (${soc.url})</span>` : ''}
+              </div>
+              <button type="button" onclick="removeSocial('${soc.id}')" class="text-rose-400 hover:underline">Remover</button>
+            </div>
+          `).join('')
+        : `<p class="text-xs text-[#A8A29E]">Nenhuma rede social adicional cadastrada.</p>`;
+
+      document.getElementById('adminStaffList').innerHTML = state.staff.map(p => {
+        const photos = normalizePhotos(p);
+        return `
+          <div class="rounded-xl border border-[#F5B82E]/15 bg-[#090909] p-3.5 text-xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-1 flex-wrap items-center gap-2 min-w-[240px]">
+                <input
+                  id="inlineStaffName_${p.id}"
+                  type="text"
+                  value="${(p.name || '').replace(/"/g, '&quot;')}"
+                  aria-label="Nome ou especialidade da equipe"
+                  class="flex-1 min-w-[180px] rounded-lg border border-[#F5B82E]/25 bg-[#121212] px-3 py-1.5 text-xs font-bold text-[#FAF7F0] focus:border-[#FFD166] focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onclick="saveInlineStaff('${p.id}')"
+                  class="gold-btn rounded-lg px-3 py-1.5 text-[11px] font-extrabold uppercase"
+                >
+                  Salvar
+                </button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <label class="cursor-pointer rounded-lg border border-[#F5B82E]/30 bg-[#141414] px-3 py-1.5 text-[11px] font-semibold text-[#FFD166] hover:border-[#FFD166]">
+                  + Adicionar Fotos
+                  <input type="file" accept="image/*" multiple class="hidden" onchange="appendStaffPhotos('${p.id}', this)" />
+                </label>
+                <button type="button" onclick="removeStaff('${p.id}')" class="text-rose-400 hover:underline">Remover</button>
+              </div>
+            </div>
+            <p class="text-[11px] text-[#A8A29E]">${photos.length} ${photos.length === 1 ? 'foto cadastrada' : 'fotos cadastradas'}</p>
+            ${photos.length
+              ? `<div class="flex flex-wrap gap-2">
+                   ${photos.map((src, idx) => `
+                     <div class="relative h-16 w-16 overflow-hidden rounded-lg border border-[#F5B82E]/25 bg-[#121212]">
+                       <img src="${src}" alt="${p.name} ${idx + 1}" class="h-full w-full object-cover" />
+                       <button type="button" title="Remover foto" onclick="removeStaffPhoto('${p.id}', ${idx})" class="absolute top-0.5 right-0.5 rounded bg-black/80 px-1 text-[10px] font-bold text-rose-300 hover:text-rose-100">✕</button>
+                     </div>
+                   `).join('')}
+                 </div>`
+              : `<p class="text-[11px] text-[#A8A29E]">Sem fotos cadastradas ainda.</p>`
+            }
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('adminServicesList').innerHTML = state.services.map(s => {
+        const photos = normalizePhotos(s);
+        return `
+          <div class="rounded-xl border border-[#F5B82E]/15 bg-[#090909] p-3.5 text-xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-1 flex-wrap items-center gap-2 min-w-[240px]">
+                <input
+                  id="inlineSvcName_${s.id}"
+                  type="text"
+                  value="${s.name.replace(/"/g, '&quot;')}"
+                  aria-label="Nome do serviço"
+                  class="flex-1 min-w-[160px] rounded-lg border border-[#F5B82E]/25 bg-[#121212] px-3 py-1.5 text-xs font-bold text-[#FAF7F0] focus:border-[#FFD166] focus:outline-none"
+                />
+                <div class="flex items-center rounded-lg border border-[#F5B82E]/25 bg-[#121212] px-2.5 py-1.5">
+                  <span class="mr-1 text-[11px] font-bold text-[#A8A29E]">R$</span>
+                  <input
+                    id="inlineSvcPrice_${s.id}"
+                    type="number"
+                    step="0.01"
+                    value="${Number(s.price || 0)}"
+                    aria-label="Preço do serviço"
+                    class="w-24 bg-transparent text-xs font-extrabold text-[#FFD166] focus:outline-none"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onclick="saveInlineService('${s.id}')"
+                  class="gold-btn rounded-lg px-3 py-1.5 text-[11px] font-extrabold uppercase"
+                >
+                  Salvar
+                </button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <label class="cursor-pointer rounded-lg border border-[#F5B82E]/30 bg-[#141414] px-3 py-1.5 text-[11px] font-semibold text-[#FFD166] hover:border-[#FFD166]">
+                  + Adicionar Fotos
+                  <input type="file" accept="image/*" multiple class="hidden" onchange="appendServicePhotos('${s.id}', this)" />
+                </label>
+                <button type="button" onclick="removeService('${s.id}')" class="text-rose-400 hover:underline">Remover Serviço</button>
+              </div>
+            </div>
+            <p class="text-[11px] text-[#A8A29E]">${photos.length} ${photos.length === 1 ? 'foto cadastrada' : 'fotos cadastradas'}</p>
+            ${photos.length
+              ? `<div class="flex flex-wrap gap-2">
+                   ${photos.map((src, idx) => `
+                     <div class="relative h-16 w-16 overflow-hidden rounded-lg border border-[#F5B82E]/25 bg-[#121212]">
+                       <img src="${src}" alt="${s.name} ${idx + 1}" class="h-full w-full object-cover" />
+                       <button type="button" title="Remover foto" onclick="removeServicePhoto('${s.id}', ${idx})" class="absolute top-0.5 right-0.5 rounded bg-black/80 px-1 text-[10px] font-bold text-rose-300 hover:text-rose-100">✕</button>
+                     </div>
+                   `).join('')}
+                 </div>`
+              : `<p class="text-[11px] text-[#A8A29E]">Sem fotos neste serviço ainda.</p>`
+            }
+          </div>
+        `;
+      }).join('');
+
+      const idn = state.identity;
+      document.getElementById('cfgBrandName').value = idn.brandName || '';
+      document.getElementById('cfgBrandSubtitle').value = idn.brandSubtitle || '';
+      document.getElementById('cfgHeroBadge').value = idn.heroBadge || '';
+      document.getElementById('cfgHeroTitlePrefix').value = idn.heroTitlePrefix || '';
+      document.getElementById('cfgHoursText').value = idn.hoursText || '';
+      document.getElementById('cfgHeroSubtitle').value = idn.heroSubtitle || '';
+      document.getElementById('cfgHeroPrimaryCta').value = idn.heroPrimaryCta || '';
+      document.getElementById('cfgFooterText').value = idn.footerText || '';
+      document.getElementById('cfgGoldColor').value = idn.goldColor || '#F5B82E';
+      document.getElementById('cfgBgColor').value = idn.bgColor || '#050505';
+      document.getElementById('cfgCardColor').value = idn.cardColor || '#121212';
+    }
+
+    document.getElementById('saveAutonomyBtn').addEventListener('click', () => {
+      state.identity = {
+        ...state.identity,
+        brandName: document.getElementById('cfgBrandName').value.trim() || defaultState.identity.brandName,
+        brandSubtitle: document.getElementById('cfgBrandSubtitle').value.trim(),
+        heroBadge: document.getElementById('cfgHeroBadge').value.trim(),
+        heroTitlePrefix: document.getElementById('cfgHeroTitlePrefix').value.trim(),
+        hoursText: document.getElementById('cfgHoursText').value.trim(),
+        heroSubtitle: document.getElementById('cfgHeroSubtitle').value.trim(),
+        heroPrimaryCta: document.getElementById('cfgHeroPrimaryCta').value.trim() || defaultState.identity.heroPrimaryCta,
+        footerText: document.getElementById('cfgFooterText').value.trim(),
+        goldColor: document.getElementById('cfgGoldColor').value,
+        bgColor: document.getElementById('cfgBgColor').value,
+        cardColor: document.getElementById('cfgCardColor').value
+      };
+      saveState();
+      renderPublic();
+      alert('Alterações aplicadas no site!');
+    });
+
+    document.getElementById('resetAutonomyBtn').addEventListener('click', () => {
+      const keepLogo = state.identity.logo;
+      const keepBg = state.identity.heroBg;
+      const keepSocials = state.identity.socials;
+      state.identity = {
+        ...structuredClone(defaultState.identity),
+        logo: keepLogo,
+        heroBg: keepBg,
+        socials: keepSocials
+      };
+      saveState();
+      renderPublic();
+      renderAdminData();
+      alert('Textos e cores restaurados para o padrão!');
+    });
+
+    window.saveInlineService = id => {
+      const nameEl = document.getElementById(`inlineSvcName_${id}`);
+      const priceEl = document.getElementById(`inlineSvcPrice_${id}`);
+      if (!nameEl || !priceEl) return;
+      const newName = nameEl.value.trim();
+      const newPrice = parseFloat(priceEl.value);
+      if (!newName || isNaN(newPrice)) return;
+      state.services = state.services.map(s => s.id === id ? { ...s, name: newName, price: newPrice } : s);
+      saveState();
+      renderPublic();
+      renderAdminData();
+      alert('Serviço atualizado!');
+    };
+
+    window.saveInlineStaff = id => {
+      const nameEl = document.getElementById(`inlineStaffName_${id}`);
+      if (!nameEl) return;
+      const newName = nameEl.value.trim();
+      if (!newName) return;
+      state.staff = state.staff.map(p => p.id === id ? { ...p, name: newName } : p);
+      saveState();
+      renderPublic();
+      renderAdminData();
+      alert('Equipe atualizada!');
+    };
+
+    document.getElementById('clearHeroBgBtn').addEventListener('click', () => {
+      state.identity.heroBg = '';
+      document.getElementById('cfgHeroBgFile').value = '';
+      saveState();
+      renderPublic();
+      alert('Imagem de fundo removida!');
+    });
+
+    document.getElementById('saveIdentityBtn').addEventListener('click', () => {
+      state.identity.address = document.getElementById('cfgAddress').value.trim() || defaultState.identity.address;
+      state.identity.whatsapp = document.getElementById('cfgWhatsapp').value.trim() || defaultState.identity.whatsapp;
+      state.identity.instagram = document.getElementById('cfgInstagram').value.trim() || defaultState.identity.instagram;
+
+      const logoFile = document.getElementById('cfgLogoFile').files[0];
+      const bgFile = document.getElementById('cfgHeroBgFile').files[0];
+
+      const readOne = file => new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+
+      Promise.all([
+        logoFile ? readOne(logoFile) : Promise.resolve(null),
+        bgFile ? readOne(bgFile) : Promise.resolve(null)
+      ]).then(([logoData, bgData]) => {
+        if (logoData) state.identity.logo = logoData;
+        if (bgData) state.identity.heroBg = bgData;
+        document.getElementById('cfgLogoFile').value = '';
+        document.getElementById('cfgHeroBgFile').value = '';
+        saveState();
+        renderPublic();
+        alert('Identidade atualizada!');
+      });
+    });
+
+    document.getElementById('addSocialBtn').addEventListener('click', () => {
+      const network = document.getElementById('newSocialNetwork').value.trim();
+      const handle = document.getElementById('newSocialHandle').value.trim();
+      const url = document.getElementById('newSocialUrl').value.trim();
+      if (!network) return;
+
+      if (!Array.isArray(state.identity.socials)) state.identity.socials = [];
+      state.identity.socials.push({
+        id: 'soc_' + Date.now(),
+        network,
+        handle,
+        url
+      });
+
+      document.getElementById('newSocialNetwork').value = '';
+      document.getElementById('newSocialHandle').value = '';
+      document.getElementById('newSocialUrl').value = '';
+      saveState();
+      renderPublic();
+      renderAdminData();
+    });
+
+    window.removeSocial = id => {
+      state.identity.socials = (state.identity.socials || []).filter(s => s.id !== id);
+      saveState();
+      renderPublic();
+      renderAdminData();
+    };
+
+    const newSpecialtyPhotoFilesEl = document.getElementById('newSpecialtyPhotoFiles');
+    if (newSpecialtyPhotoFilesEl) {
+      newSpecialtyPhotoFilesEl.addEventListener('change', async e => {
+        const statusEl = document.getElementById('newSpecialtyPhotoStatus');
+        if (!e.target.files || !e.target.files.length) {
+          draftSpecialtyPhotos = [];
+          statusEl.textContent = 'Nenhuma foto selecionada ainda.';
+          return;
+        }
+        const urls = await readFilesAsDataUrls(e.target.files);
+        draftSpecialtyPhotos = urls;
+        statusEl.textContent = `${urls.length} ${urls.length === 1 ? 'foto carregada' : 'fotos carregadas'}.`;
+      });
+    }
+
+    const addSpecialtyBtn = document.getElementById('addSpecialtyBtn');
+    const newSpecialtyInput = document.getElementById('newSpecialtyInput');
+    if (addSpecialtyBtn && newSpecialtyInput) {
+      const handleAddSpecialty = () => {
+        const val = newSpecialtyInput.value.trim();
+        if (!val) return;
+        const urlInput = (document.getElementById('newSpecialtyPhotoUrl')?.value || '').trim();
+        const photos = [...draftSpecialtyPhotos];
+        if (urlInput) photos.push(urlInput);
+
+        state.staff.push({
+          id: 'p_' + Date.now(),
+          name: val,
+          role: '',
+          photos
+        });
+
+        newSpecialtyInput.value = '';
+        if (document.getElementById('newSpecialtyPhotoUrl')) document.getElementById('newSpecialtyPhotoUrl').value = '';
+        if (newSpecialtyPhotoFilesEl) newSpecialtyPhotoFilesEl.value = '';
+        if (document.getElementById('newSpecialtyPhotoStatus')) document.getElementById('newSpecialtyPhotoStatus').textContent = 'Nenhuma foto selecionada ainda.';
+        draftSpecialtyPhotos = [];
+
+        saveState();
+        renderPublic();
+        renderAdminData();
+      };
+      addSpecialtyBtn.addEventListener('click', handleAddSpecialty);
+      newSpecialtyInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleAddSpecialty();
+        }
+      });
+    }
+
+    window.appendStaffPhotos = async (id, inputEl) => {
+      if (!inputEl.files || !inputEl.files.length) return;
+      const added = await readFilesAsDataUrls(inputEl.files);
+      state.staff = state.staff.map(p => {
+        if (p.id !== id) return p;
+        return { ...p, photos: [...normalizePhotos(p), ...added] };
+      });
+      saveState();
+      renderPublic();
+      renderAdminData();
+    };
+
+    window.removeStaffPhoto = (id, photoIndex) => {
+      state.staff = state.staff.map(p => {
+        if (p.id !== id) return p;
+        const nextPhotos = normalizePhotos(p).filter((_, idx) => idx !== photoIndex);
+        return { ...p, photos: nextPhotos };
+      });
+      saveState();
+      renderPublic();
+      renderAdminData();
+    };
+
+    window.removeStaff = id => {
+      state.staff = state.staff.filter(p => p.id !== id);
+      saveState();
+      renderPublic();
+      renderAdminData();
+    };
+
+    function readFilesAsDataUrls(fileList) {
+      const files = [...fileList];
+      return Promise.all(files.map(file => new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      })));
+    }
+
+    document.getElementById('newServicePhotoFiles').addEventListener('change', async e => {
+      const statusEl = document.getElementById('newServicePhotoStatus');
+      if (!e.target.files || !e.target.files.length) {
+        draftServicePhotos = [];
+        statusEl.textContent = 'Nenhuma foto selecionada ainda.';
+        return;
+      }
+      const urls = await readFilesAsDataUrls(e.target.files);
+      draftServicePhotos = urls;
+      statusEl.textContent = `${urls.length} ${urls.length === 1 ? 'foto carregada' : 'fotos carregadas'}.`;
+    });
+
+    document.getElementById('addServiceBtn').addEventListener('click', () => {
+      const name = document.getElementById('newServiceName').value.trim();
+      const price = parseFloat(document.getElementById('newServicePrice').value);
+      const urlInput = document.getElementById('newServicePhotoUrl').value.trim();
+      if (!name || isNaN(price)) return;
+
+      const photos = [...draftServicePhotos];
+      if (urlInput) photos.push(urlInput);
+
+      state.services.push({ id: 's_' + Date.now(), name, price, photos });
+
+      document.getElementById('newServiceName').value = '';
+      document.getElementById('newServicePrice').value = '';
+      document.getElementById('newServicePhotoUrl').value = '';
+      document.getElementById('newServicePhotoFiles').value = '';
+      document.getElementById('newServicePhotoStatus').textContent = 'Nenhuma foto selecionada ainda.';
+      draftServicePhotos = [];
+
+      saveState();
+      renderPublic();
+      renderAdminData();
+    });
+
+    window.appendServicePhotos = async (id, inputEl) => {
+      if (!inputEl.files || !inputEl.files.length) return;
+      const added = await readFilesAsDataUrls(inputEl.files);
+      state.services = state.services.map(s => {
+        if (s.id !== id) return s;
+        return { ...s, photos: [...normalizePhotos(s), ...added] };
+      });
+      saveState();
+      renderPublic();
+      renderAdminData();
+    };
+
+    window.removeServicePhoto = (id, photoIndex) => {
+      state.services = state.services.map(s => {
+        if (s.id !== id) return s;
+        const nextPhotos = normalizePhotos(s).filter((_, idx) => idx !== photoIndex);
+        return { ...s, photos: nextPhotos };
+      });
+      saveState();
+      renderPublic();
+      renderAdminData();
+    };
+
+    window.removeService = id => {
+      state.services = state.services.filter(s => s.id !== id);
+      saveState();
+      renderPublic();
+      renderAdminData();
+    };
+
+    document.getElementById('saveNewPassBtn').addEventListener('click', () => {
+      const p1 = document.getElementById('newAdminPass').value;
+      const p2 = document.getElementById('confirmAdminPass').value;
+      const fb = document.getElementById('passFeedback');
+      if (!p1 || p1.length < 6) {
+        fb.className = 'text-xs font-semibold text-rose-400';
+        fb.textContent = 'A nova senha deve ter pelo menos 6 caracteres.';
+        return;
+      }
+      if (p1 !== p2) {
+        fb.className = 'text-xs font-semibold text-rose-400';
+        fb.textContent = 'As senhas não coincidem.';
+        return;
+      }
+      state.pass = p1;
+      saveState();
+      document.getElementById('newAdminPass').value = '';
+      document.getElementById('confirmAdminPass').value = '';
+      fb.className = 'text-xs font-semibold text-emerald-400';
+      fb.textContent = 'Nova senha salva com sucesso!';
+    });
+
+    document.getElementById('exportBackupBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'backup-studio-410.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('importBackupInput').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          state = { ...loadState(), ...imported };
+          saveState();
+          renderPublic();
+          renderAdminData();
+          alert('Backup restaurado com sucesso!');
+        } catch {
+          alert('Ficheiro de backup inválido.');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('bookingDate').valueAsDate = new Date();
+    renderPublic();
+  </script>
+</body>
+</html>
